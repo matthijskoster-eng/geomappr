@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { SkipLink } from "@/components/layout";
+import { TooltipProvider } from "@/components/ui";
 import "../globals.css";
 
 // Inter wordt tijdens de build gedownload en zelf gehost:
@@ -41,8 +42,10 @@ export default async function LocaleLayout({
     <html lang={locale} className={inter.variable}>
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
-          <SkipLink label={t("skipToContent")} />
-          {children}
+          <TooltipProvider>
+            <SkipLink label={t("skipToContent")} />
+            {children}
+          </TooltipProvider>
         </NextIntlClientProvider>
       </body>
     </html>
