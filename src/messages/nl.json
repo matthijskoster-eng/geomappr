@@ -1,0 +1,29 @@
+{
+  "Meta": {
+    "title": "GeoMappr",
+    "description": "Oefen topografie met een interactieve kaart. Explore. Learn. Discover."
+  },
+  "Common": {
+    "brand": "GeoMappr",
+    "tagline": "Explore. Learn. Discover.",
+    "skipToContent": "Naar de inhoud"
+  },
+  "Home": {
+    "heading": "Topografie oefenen op de kaart",
+    "intro": "GeoMappr helpt leerlingen landen, steden en gebieden te leren, en geeft docenten inzicht in de voortgang.",
+    "styleguideLink": "Bekijk de styleguide"
+  },
+  "Styleguide": {
+    "title": "Styleguide",
+    "intro": "Alle design tokens en componenten van GeoMappr op één plek.",
+    "colors": "Kleuren",
+    "brandColors": "Brandkleuren",
+    "semanticColors": "Semantische kleuren",
+    "typography": "Typografie",
+    "spacing": "Ruimte (stappen van 4px)",
+    "radii": "Hoeken",
+    "shadows": "Schaduwen",
+    "contrastOnWhite": "Contrast op wit: {ratio}:1",
+    "sample": "De snelle bruine vos springt over de luie hond"
+  }
+}

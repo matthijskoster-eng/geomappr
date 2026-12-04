@@ -1,0 +1,3 @@
+# Cloudflare Pages: de statische export heeft geen proxy/middleware,
+# dus de root verwijst naar de standaardtaal.
+/  /nl/  302
