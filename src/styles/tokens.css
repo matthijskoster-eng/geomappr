@@ -1,0 +1,215 @@
+/*
+ * GeoMappr Design Tokens v1.0
+ *
+ * Eén centrale bron voor alle visuele waarden. Twee lagen:
+ *   1. Primitieven  – de brandkleuren en afgeleide tinten (niet direct in
+ *                     componenten gebruiken).
+ *   2. Semantisch   – betekenis (achtergrond, tekst, rand, actie, feedback).
+ *                     Componenten gebruiken alleen deze laag.
+ *
+ * De standaardwaarden van Tailwind (kleuren, tekstgroottes, radii, schaduwen,
+ * breakpoints) worden uitgezet, zodat alleen GeoMappr-tokens beschikbaar zijn.
+ * Documentatie: docs/design-system.md
+ */
+
+@theme static {
+  /* ------------------------------------------------------------------ */
+  /* Reset Tailwind-defaults                                             */
+  /* ------------------------------------------------------------------ */
+  --color-*: initial;
+  --text-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --breakpoint-*: initial;
+  --font-*: initial;
+
+  /* ------------------------------------------------------------------ */
+  /* 1. Primitieve kleuren                                               */
+  /*    Brandkleuren (exact volgens brief) + afgeleide tinten.           */
+  /*    Contrast t.o.v. wit staat erbij (WCAG AA tekst ≥ 4,5:1).         */
+  /* ------------------------------------------------------------------ */
+
+  /* Ocean Navy */
+  --color-navy-900: #10243a; /* brand · 15,7:1 */
+  --color-navy-800: #1b3550;
+  --color-navy-700: #2a4866;
+
+  /* Explorer Blue */
+  --color-blue-50: #eaf2fe;
+  --color-blue-100: #d4e4fc;
+  --color-blue-500: #2878f0; /* brand · 4,2:1 – niet voor kleine tekst */
+  --color-blue-600: #1f66d6; /* tekst-veilig · 5,3:1 */
+  --color-blue-700: #1a56b8; /* 6,9:1 */
+  --color-blue-800: #16489a; /* 8,7:1 */
+
+  /* Discovery Teal – alleen als vlak/accent, tekst erop in Navy (8,8:1) */
+  --color-teal-100: #dcf7f5;
+  --color-teal-400: #45d6d0; /* brand */
+  --color-teal-700: #1a7f7b;
+
+  /* Adventure Amber – alleen als vlak/accent, tekst erop in Navy (9,7:1) */
+  --color-amber-100: #fff1dc;
+  --color-amber-400: #ffbf69; /* brand */
+
+  /* Neutralen */
+  --color-white: #ffffff; /* Pure White */
+  --color-cloud: #f4f7fa; /* Cloud */
+  --color-slate-100: #e9eef3;
+  --color-slate-200: #d5dde6;
+  --color-slate-400: #7d8da1; /* 3,4:1 – randen van invoervelden (≥ 3:1) */
+  --color-slate-500: #65758b; /* Slate · 4,7:1 op wit, 4,4:1 op Cloud */
+  --color-slate-600: #5a697e; /* tekst-veilig op Cloud · 5,2:1 */
+
+  /* Feedback */
+  --color-success-50: #eaf6f0;
+  --color-success-500: #16865d; /* brand · 4,6:1 */
+  --color-success-600: #13714f; /* 6,0:1 */
+  --color-error-50: #fdf0f0;
+  --color-error-500: #d94b4b; /* brand · 4,2:1 – iconen/randen */
+  --color-error-600: #b83a3a; /* tekst-veilig · 5,7:1 */
+  --color-warning-50: #fff6e5;
+  --color-warning-500: #d99526; /* brand · 2,5:1 – nooit als enige signaal */
+  --color-warning-700: #8a5a0e; /* tekst-veilig · 5,9:1 */
+
+  /* ------------------------------------------------------------------ */
+  /* 2. Semantische kleuren                                              */
+  /* ------------------------------------------------------------------ */
+
+  /* Achtergronden */
+  --color-canvas: var(--color-cloud); /* paginabasis */
+  --color-surface: var(--color-white); /* kaarten, panelen, modals */
+  --color-surface-sunken: var(--color-slate-100); /* inactieve/ingedrukte vlakken */
+  --color-surface-inverse: var(--color-navy-900); /* navigatiebalk, tooltips */
+  --color-surface-accent: var(--color-teal-100);
+  --color-surface-highlight: var(--color-amber-100);
+  --color-overlay: rgb(16 36 58 / 0.55); /* achter modals */
+
+  /* Tekst (fg = foreground) */
+  --color-fg: var(--color-navy-900);
+  --color-fg-muted: var(--color-slate-600);
+  --color-fg-subtle: var(--color-slate-500); /* alleen op wit */
+  --color-fg-inverse: var(--color-white);
+  --color-fg-link: var(--color-blue-600);
+  --color-fg-on-accent: var(--color-navy-900); /* op teal/amber */
+
+  /* Randen */
+  --color-line: var(--color-slate-200); /* scheidingslijnen, kaartranden */
+  --color-line-strong: var(--color-slate-400); /* invoervelden (≥ 3:1) */
+
+  /* Interactie */
+  --color-action: var(--color-blue-600);
+  --color-action-hover: var(--color-blue-700);
+  --color-action-active: var(--color-blue-800);
+  --color-action-fg: var(--color-white);
+  --color-action-subtle: var(--color-blue-50);
+  --color-action-subtle-hover: var(--color-blue-100);
+  --color-focus: var(--color-blue-500); /* focusring op lichte vlakken */
+  --color-focus-inverse: var(--color-teal-400); /* focusring op Navy */
+  --color-disabled: var(--color-slate-100);
+  --color-disabled-fg: var(--color-slate-500);
+
+  /* Feedback */
+  --color-success: var(--color-success-500);
+  --color-success-fg: var(--color-success-600);
+  --color-success-subtle: var(--color-success-50);
+  --color-error: var(--color-error-500);
+  --color-error-fg: var(--color-error-600);
+  --color-error-subtle: var(--color-error-50);
+  --color-warning: var(--color-warning-500);
+  --color-warning-fg: var(--color-warning-700);
+  --color-warning-subtle: var(--color-warning-50);
+  --color-info: var(--color-blue-500);
+  --color-info-fg: var(--color-blue-600);
+  --color-info-subtle: var(--color-blue-50);
+
+  /* ------------------------------------------------------------------ */
+  /* Typografie                                                          */
+  /* ------------------------------------------------------------------ */
+  --font-sans:
+    var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Schaal: H1 36 · H2 28 · H3 22 · H4 18 · Body 16 · Small 14 · Caption 12 */
+  --text-h1: 2.25rem;
+  --text-h1--line-height: 2.75rem;
+  --text-h1--font-weight: 700;
+  --text-h1--letter-spacing: -0.02em;
+
+  --text-h2: 1.75rem;
+  --text-h2--line-height: 2.25rem;
+  --text-h2--font-weight: 700;
+  --text-h2--letter-spacing: -0.015em;
+
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.875rem;
+  --text-h3--font-weight: 600;
+  --text-h3--letter-spacing: -0.01em;
+
+  --text-h4: 1.125rem;
+  --text-h4--line-height: 1.625rem;
+  --text-h4--font-weight: 600;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--letter-spacing: 0.01em;
+
+  /* ------------------------------------------------------------------ */
+  /* Ruimte, vorm en diepte                                              */
+  /* ------------------------------------------------------------------ */
+
+  /* Spacing: stappen van 4px. `p-1` = 4px, `p-4` = 16px, `gap-6` = 24px. */
+  --spacing: 0.25rem;
+
+  /* Breakpoints (min-width). Mobiel = alles onder 640px. */
+  --breakpoint-tablet: 40rem; /* ≥ 640px */
+  --breakpoint-desktop: 64rem; /* ≥ 1024px */
+  --breakpoint-wide: 90rem; /* ≥ 1440px */
+
+  /* Maximale contentbreedte */
+  --container-content: 90rem; /* 1440px */
+  --container-prose: 40rem; /* leesbare tekstkolom */
+
+  /* Radii */
+  --radius-sm: 0.25rem; /* 4px – badges, kleine elementen */
+  --radius-md: 0.5rem; /* 8px – knoppen, invoervelden */
+  --radius-lg: 0.75rem; /* 12px – kaarten, dropdowns */
+  --radius-xl: 1rem; /* 16px – modals, kaartpaneel */
+  --radius-full: 9999px; /* pillen, voortgangsbalken */
+
+  /* Schaduwen: subtiel, getint met Ocean Navy */
+  --shadow-sm: 0 1px 2px rgb(16 36 58 / 0.06), 0 1px 3px rgb(16 36 58 / 0.08);
+  --shadow-md: 0 2px 4px rgb(16 36 58 / 0.06), 0 4px 12px rgb(16 36 58 / 0.08);
+  --shadow-lg: 0 8px 24px rgb(16 36 58 / 0.12), 0 2px 6px rgb(16 36 58 / 0.06);
+
+  /* Beweging: kort en functioneel; uit bij prefers-reduced-motion */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+}
+
+/* Niet-Tailwind tokens (geen utility nodig) */
+:root {
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+  --touch-target-min: 44px; /* WCAG 2.5.8 vraagt 24px; wij hanteren 44px */
+
+  --z-base: 0;
+  --z-map-controls: 10;
+  --z-sticky: 20;
+  --z-dropdown: 30;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-tooltip: 60;
+}

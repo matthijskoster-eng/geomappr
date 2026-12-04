@@ -1,0 +1,29 @@
+{
+  "Meta": {
+    "title": "GeoMappr",
+    "description": "Practise geography with an interactive map. Explore. Learn. Discover."
+  },
+  "Common": {
+    "brand": "GeoMappr",
+    "tagline": "Explore. Learn. Discover.",
+    "skipToContent": "Skip to content"
+  },
+  "Home": {
+    "heading": "Practise geography on the map",
+    "intro": "GeoMappr helps students learn countries, cities and regions, and gives teachers insight into progress.",
+    "styleguideLink": "View the style guide"
+  },
+  "Styleguide": {
+    "title": "Style guide",
+    "intro": "All GeoMappr design tokens and components in one place.",
+    "colors": "Colours",
+    "brandColors": "Brand colours",
+    "semanticColors": "Semantic colours",
+    "typography": "Typography",
+    "spacing": "Spacing (4px steps)",
+    "radii": "Corner radii",
+    "shadows": "Shadows",
+    "contrastOnWhite": "Contrast on white: {ratio}:1",
+    "sample": "The quick brown fox jumps over the lazy dog"
+  }
+}
