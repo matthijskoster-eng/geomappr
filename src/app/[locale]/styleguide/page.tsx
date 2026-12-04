@@ -6,6 +6,7 @@ import { Heading, Text } from "@/components/typography";
 import { contrastRatio } from "@/lib/contrast";
 import { resolveToken, tokensWithPrefix } from "@/lib/tokens";
 import { loadTokens } from "@/lib/tokens.server";
+import { ComponentShowcase } from "./ComponentShowcase";
 
 // Namen van brandkleuren zijn merknamen en worden niet vertaald.
 const BRAND_COLORS: [string, string][] = [
@@ -191,6 +192,10 @@ export default async function StyleguidePage({
             </ul>
           </Section>
         </div>
+
+        <Section title={t("components")}>
+          <ComponentShowcase />
+        </Section>
       </Container>
     </main>
   );

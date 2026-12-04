@@ -67,6 +67,7 @@
   --color-error-50: #fdf0f0;
   --color-error-500: #d94b4b; /* brand · 4,2:1 – iconen/randen */
   --color-error-600: #b83a3a; /* tekst-veilig · 5,7:1 */
+  --color-error-700: #9c3030; /* hover gevaarknop */
   --color-warning-50: #fff6e5;
   --color-warning-500: #d99526; /* brand · 2,5:1 – nooit als enige signaal */
   --color-warning-700: #8a5a0e; /* tekst-veilig · 5,9:1 */

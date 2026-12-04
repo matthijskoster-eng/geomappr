@@ -143,7 +143,15 @@ Subtiel en getint met Ocean Navy: `shadow-sm` (kaarten), `shadow-md` (dropdowns,
 | `Text` | `src/components/typography` | ✓ |
 | `Container` | `src/components/layout` | ✓ |
 | `SkipLink` | `src/components/layout` | ✓ |
-| Button, Input, Card, Navigation, Badge, ProgressBar, Modal, Dropdown, Tooltip | – | Stap 3 |
+| `Button`, `IconButton` | `src/components/ui` | ✓ |
+| `Input`, `Textarea` | `src/components/ui` | ✓ |
+| `Card`, `CardHeader`, `CardFooter`, `CardLink` | `src/components/ui` | ✓ |
+| `NavBar`, `Logo` | `src/components/ui` | ✓ |
+| `Badge` | `src/components/ui` | ✓ |
+| `ProgressBar` | `src/components/ui` | ✓ |
+| `Modal`, `ModalClose` | `src/components/ui` | ✓ |
+| `Dropdown` (+ `Item`, `RadioGroup`, `RadioItem`, `Label`, `Separator`) | `src/components/ui` | ✓ |
+| `Tooltip`, `TooltipProvider` | `src/components/ui` | ✓ |
 | Kaartstijl en MapControls | – | Stap 4 |
 | QuizQuestion, AnswerFeedback, RegionSelect, docentelementen | – | Stap 5 |
 
@@ -165,6 +173,66 @@ Subtiel en getint met Ocean Navy: `shadow-sm` (kaarten), `shadow-md` (dropdowns,
 ```
 
 Props: `variant` (`body` | `small` | `caption`), `tone` (`default` | `muted` | `inverse` | `success` | `error` | `warning`), `weight` (`regular` | `medium` | `semibold`), `as`.
+
+### Button / IconButton
+
+```tsx
+<Button iconEnd={<ArrowRight />}>{t("start")}</Button>
+<Button variant="secondary">…</Button>      // primary | secondary | ghost | danger
+<Button size="sm">…</Button>                 // sm 36px · md 44px (standaard) · lg 52px
+<Button loading loadingLabel={t("loading")}>…</Button>
+<Button asChild><Link href="/quiz">…</Link></Button>
+<IconButton label={t("zoomIn")} icon={<Plus />} />
+```
+
+- Standaardhoogte 44px, dus een ruim tikdoel. `sm` alleen in dichte docentweergaven.
+- `danger` gebruikt `error-600`, omdat witte tekst op de brandkleur Error maar 4,2:1 haalt.
+- `IconButton` vereist `label`, want er is geen zichtbare tekst.
+
+### Input / Textarea
+
+```tsx
+<Input label={t("code")} hint={t("codeHint")} error={errors.code} />
+```
+
+Label, hint en foutmelding worden via `aria-describedby` gekoppeld, en een fout zet `aria-invalid`. De fout krijgt naast kleur ook een icoon.
+
+### Card
+
+`elevation` (`flat` | `raised`) en `padding` (`none` | `sm` | `md` | `lg`). Maak de hele kaart klikbaar met `interactive` en één `CardLink`, dus zonder geneste links.
+
+### NavBar
+
+```tsx
+<NavBar items={[{ href: "/practice", label: t("practice"), icon: <Play /> }]}
+        labels={{ home, nav, openMenu, closeMenu }} actions={<LanguageMenu />} />
+```
+
+Vanaf tablet een horizontale balk, op mobiel een uitklapmenu (`aria-expanded`). De actieve pagina krijgt `aria-current="page"`. Dezelfde balk dient voor leerling en docent, met andere items.
+
+### Badge
+
+Tones: `neutral`, `info`, `success`, `error`, `warning`, `accent` (teal) en `highlight` (amber). Altijd met tekst.
+
+### ProgressBar
+
+```tsx
+<ProgressBar label={t("progress")} value={7} max={20} valueText={t("xOfY", { x: 7, y: 20 })} />
+```
+
+`role="progressbar"` met `aria-valuenow` en `aria-valuetext`. Tones: `action`, `success`, `accent`.
+
+### Modal
+
+Gebouwd op Radix Dialog: de focus blijft in de modal, Esc sluit, en de focus keert terug naar de trigger. Op mobiel verschijnt hij als sheet onderaan, vanaf tablet gecentreerd. `closeLabel` is verplicht (i18n).
+
+### Dropdown
+
+Gebouwd op Radix DropdownMenu, met pijltjestoetsen, typeahead en Esc. `DropdownItem` is voor acties (met `tone="danger"` voor verwijderen), `DropdownRadioItem` voor een enkelvoudige keuze.
+
+### Tooltip
+
+Verschijnt bij hover én focus, sluit met Esc en blijft staan als je de muis erop zet (WCAG 1.4.13). Alleen voor aanvullende uitleg, want op touch is een tooltip lastig te bereiken. `TooltipProvider` staat in de locale-layout.
 
 ## Testen
 
